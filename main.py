@@ -1,1 +1,1 @@
-import os, re;a=os.environ.get('MAKEFUN_INPUT_DIR','/input');b=os.environ.get('MAKEFUN_OUTPUT_DIR','/output');p=os.listdir(a)[0];open(b+'/'+p[:-2]+'out','w').write(str(sum(map(int,re.findall(r'took=(\d+)ms',open(a+'/'+p).read())))))
+import os,re;d=os.environ['MAKEFUN_INPUT_DIR'];e=os.environ['MAKEFUN_OUTPUT_DIR'];p=os.listdir(d)[0];print(sum(map(int,re.findall(r'took=(\d+)ms',open(d+'/'+p).read()))), file=open(e+'/'+p[:-2]+'out','w'))
